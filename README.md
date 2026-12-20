@@ -233,3 +233,55 @@ Output:
 For example, `121` becomes `reverse = 121`, so it is a palindrome. `10` becomes `reverse = 1`, so it is not a palindrome.
 
 The loop runs for the number of digits in `x`. The time complexity is `O(d)`, and the extra space complexity is `O(1)`, where `d` is the number of digits.
+
+## Roman to Integer
+
+The [Roman to Integer solution](roman_to_integer.py) converts a Roman numeral string into an integer.
+
+### Program
+
+```python
+class Solution:
+    def romanToInt(self, s):
+        values = {
+            "I": 1, "V": 5, "X": 10, "L": 50,
+            "C": 100, "D": 500, "M": 1000
+        }
+
+        total = sum(values[symbol] for symbol in s)
+
+        for pair in ("IV", "IX", "XL", "XC", "CD", "CM"):
+            total -= 2 * values[pair[0]] * s.count(pair)
+
+        return total
+```
+
+### Example
+
+The program converts `"III"`, `"LVIII"`, and `"MCMXCIV"`.
+
+Run it with:
+
+```bash
+python roman_to_integer.py
+```
+
+Output:
+
+```text
+III: 3
+LVIII: 58
+MCMXCIV: 1994
+```
+
+### How It Works
+
+1. Create a dictionary that stores the integer value of each Roman numeral symbol.
+2. Add the value of every symbol in the input string to `total`.
+3. Define the six subtractive pairs: `"IV"`, `"IX"`, `"XL"`, `"XC"`, `"CD"`, and `"CM"`.
+4. For each pair, count how many times it appears in the string.
+5. Subtract twice the value of the pair's first symbol. This changes the initial addition of both symbols into subtraction for the first symbol.
+6. For example, `"IV"` initially adds `1 + 5 = 6`. Subtracting `2 * 1 = 2` gives `4`.
+7. Return the final `total`.
+
+The algorithm first sums all symbols and then adjusts for subtractive pairs. It uses `O(n)` time, where `n` is the length of the string, and `O(1)` extra space.
