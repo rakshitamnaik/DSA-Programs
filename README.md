@@ -177,3 +177,59 @@ Both `"bab"` and `"aba"` are valid answers for this input. The example returns `
 9. Return the substring between `best_start` and `best_end`, inclusive.
 
 The algorithm expands around every center in the string. It uses `O(n^2)` time for the worst case and `O(1)` extra space, excluding the result string.
+
+## Palindrome Number
+
+The [Palindrome Number solution](palindrome_number.py) checks whether an integer reads the same forward and backward.
+
+### Program
+
+```python
+class Solution:
+    def isPalindrome(self, x):
+        if x < 0:
+            return False
+
+        original = x
+        reverse = 0
+
+        while x > 0:
+            digit = x % 10
+            reverse = reverse * 10 + digit
+            x = x // 10
+
+        return original == reverse
+```
+
+### Example
+
+The program checks `121`, `-121`, and `10`.
+
+Run it with:
+
+```bash
+python palindrome_number.py
+```
+
+Output:
+
+```text
+121: True
+-121: False
+10: False
+```
+
+### How It Works
+
+1. If `x` is negative, return `False` because negative numbers are not palindromes.
+2. Save the original number in `original`.
+3. Initialize `reverse` to `0`.
+4. Use `x % 10` to find the last digit of `x`.
+5. Add that digit to `reverse` by using `reverse = reverse * 10 + digit`.
+6. Remove the last digit from `x` with integer division: `x = x // 10`.
+7. Repeat until `x` becomes `0`.
+8. Return `True` if `original` is equal to `reverse`; otherwise, return `False`.
+
+For example, `121` becomes `reverse = 121`, so it is a palindrome. `10` becomes `reverse = 1`, so it is not a palindrome.
+
+The loop runs for the number of digits in `x`. The time complexity is `O(d)`, and the extra space complexity is `O(1)`, where `d` is the number of digits.
