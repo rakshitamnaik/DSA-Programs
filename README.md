@@ -342,3 +342,55 @@ Output:
 In the first example, the initial prefix is `"flower"`. It is shortened to `"flow"` and then `"fl"`, which is common to all three strings.
 
 For `n` strings with maximum string length `m`, the algorithm uses `O(n * m)` time in the worst case and `O(1)` extra space.
+
+## Remove Duplicates from Sorted Array
+
+The [Remove Duplicates from Sorted Array solution](remove_duplicates_from_sorted_array.py) removes duplicate values in-place from a sorted array.
+
+### Program
+
+```python
+class Solution:
+    def removeDuplicates(self, nums):
+        if not nums:
+            return 0
+
+        k = 1
+        for i in range(1, len(nums)):
+            if nums[i] != nums[k - 1]:
+                nums[k] = nums[i]
+                k += 1
+
+        return k
+```
+
+### Example
+
+The program checks `[1, 1, 2]` and `[0, 0, 1, 1, 1, 2, 2, 3, 3, 4]`.
+
+Run it with:
+
+```bash
+python remove_duplicates_from_sorted_array.py
+```
+
+Output:
+
+```text
+[1, 2]: k = 2
+[0, 1, 2, 3, 4]: k = 5
+```
+
+The array is modified in-place. The returned value `k` is the number of unique elements. The first `k` elements contain the unique values in sorted order.
+
+### How It Works
+
+1. If `nums` is empty, return `0`.
+2. Start with `k = 1` because the first element is already in the result position.
+3. Loop through the array starting from index `1`.
+4. Compare the current value `nums[i]` with the last unique value `nums[k - 1]`.
+5. If the values are different, copy `nums[i]` into `nums[k]`.
+6. Increase `k` because a new unique value was found.
+7. Continue through the array and return `k`.
+
+This is a two-pointer approach. It uses `O(n)` time, where `n` is the array length, and `O(1)` extra space.
