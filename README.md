@@ -285,3 +285,60 @@ MCMXCIV: 1994
 7. Return the final `total`.
 
 The algorithm first sums all symbols and then adjusts for subtractive pairs. It uses `O(n)` time, where `n` is the length of the string, and `O(1)` extra space.
+
+## Longest Common Prefix
+
+The [Longest Common Prefix solution](longest_common_prefix.py) finds the longest string prefix shared by every string in a list.
+
+### Program
+
+```python
+class Solution:
+    def longestCommonPrefix(self, strs):
+        if not strs:
+            return ""
+
+        prefix = strs[0]
+
+        for word in strs[1:]:
+            while not word.startswith(prefix):
+                prefix = prefix[:-1]
+
+                if not prefix:
+                    return ""
+
+        return prefix
+```
+
+### Example
+
+The program checks `["flower", "flow", "flight"]`, `["dog", "racecar", "car"]`, `["interview", "internet", "internal"]`, and an empty list.
+
+Run it with:
+
+```bash
+python longest_common_prefix.py
+```
+
+Output:
+
+```text
+['flower', 'flow', 'flight']: fl
+['dog', 'racecar', 'car']:
+['interview', 'internet', 'internal']: inter
+[]:
+```
+
+### How It Works
+
+1. If `strs` is empty, return `""` because there are no strings to compare.
+2. Set `prefix` equal to the first string. This is the initial prefix candidate.
+3. Compare `prefix` with each remaining word using `word.startswith(prefix)`.
+4. If the word does not start with `prefix`, remove the last character from `prefix`.
+5. Repeat until the remaining words begin with `prefix`, or until `prefix` becomes empty.
+6. If `prefix` becomes empty, no common prefix exists, so return `""`.
+7. After every word has been checked, return `prefix`.
+
+In the first example, the initial prefix is `"flower"`. It is shortened to `"flow"` and then `"fl"`, which is common to all three strings.
+
+For `n` strings with maximum string length `m`, the algorithm uses `O(n * m)` time in the worst case and `O(1)` extra space.
