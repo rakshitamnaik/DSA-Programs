@@ -448,3 +448,69 @@ The array is modified in-place. The returned value `k` is the number of unique e
 7. Continue through the array and return `k`.
 
 This is a two-pointer approach. It uses `O(n)` time, where `n` is the array length, and `O(1)` extra space.
+
+## Merge Two Sorted Lists
+
+The [Merge Two Sorted Lists solution](merge_two_sorted_lists.py) combines two sorted linked lists into one sorted linked list.
+
+### Program
+
+```python
+class ListNode:
+    def __init__(self, val=0, next=None):
+        self.val = val
+        self.next = next
+
+
+class Solution:
+    def mergeTwoLists(self, list1, list2):
+        dummy = tail = ListNode(0)
+
+        while list1 and list2:
+            if list1.val <= list2.val:
+                tail.next = list1
+                list1 = list1.next
+            else:
+                tail.next = list2
+                list2 = list2.next
+            tail = tail.next
+
+        tail.next = list1 if list1 else list2
+        return dummy.next
+```
+
+### Example
+
+The program merges:
+
+```text
+list1: [1, 2, 4]
+list2: [1, 3, 4]
+```
+
+Run it with:
+
+```bash
+python merge_two_sorted_lists.py
+```
+
+Output:
+
+```text
+list1: [1, 2, 4]
+list2: [1, 3, 4]
+merged: [1, 1, 2, 3, 4, 4]
+```
+
+### How It Works
+
+1. Create a dummy node and use `tail` to point to the end of the merged list.
+2. Continue while both input lists have nodes.
+3. Compare the value at `list1` with the value at `list2`.
+4. Attach the smaller node to `tail.next`.
+5. Move the pointer of the list from which the node was taken to the next node.
+6. Move `tail` to the node that was just attached.
+7. If one list becomes empty, attach the remaining nodes of the other list directly.
+8. Return `dummy.next`, which skips the dummy node and points to the merged list.
+
+The comparison loop visits each node once. The time complexity is `O(n + m)`, where `n` and `m` are the lengths of the two lists. The extra space complexity is `O(1)` because the existing nodes are reused.
