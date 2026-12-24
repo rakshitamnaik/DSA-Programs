@@ -1,5 +1,59 @@
 # DSA-Programs
 
+## Valid Parentheses
+
+The [Valid Parentheses solution](valid_parentheses.py) checks whether a string containing `()`, `[]`, and `{}` is valid.
+
+### Program
+
+```python
+class Solution:
+    def isValid(self, s):
+        stack = []
+        pairs = {")": "(", "]": "[", "}": "{"}
+
+        for char in s:
+            if char in pairs:
+                if not stack or stack.pop() != pairs[char]:
+                    return False
+            else:
+                stack.append(char)
+
+        return len(stack) == 0
+```
+
+### Example
+
+The program checks `"()"`, `"()[]{}"`, `"(]"`, `"([)]"`, and `"{[]}"`.
+
+Run it with:
+
+```bash
+python valid_parentheses.py
+```
+
+Output:
+
+```text
+(): True
+()[]{}: True
+(]: False
+([)]: False
+{[]}: True
+```
+
+### How It Works
+
+1. Create an empty stack and a dictionary that maps each closing bracket to its matching opening bracket.
+2. Loop through each character in `s`.
+3. If the character is an opening bracket, add it to the stack.
+4. If the character is a closing bracket, check that the stack is not empty and remove the top bracket.
+5. Compare the removed opening bracket with the matching bracket for the closing bracket.
+6. Return `False` immediately if the stack is empty or the brackets do not match.
+7. After the loop, return `True` only if the stack is empty.
+
+The stack ensures that brackets close in the correct reverse order. The algorithm uses `O(n)` time and `O(n)` extra space in the worst case, where `n` is the length of the string.
+
 ## Two Sum
 
 The [Two Sum solution](two_sum.py) finds two indices in a list whose values add up to a target value.
