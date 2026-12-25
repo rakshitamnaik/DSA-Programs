@@ -568,3 +568,77 @@ The list is modified in-place. The returned value `k` is the number of elements 
 6. Return `k` after all elements have been checked.
 
 This is a two-pointer or in-place overwrite approach. It uses `O(n)` time, where `n` is the length of `nums`, and `O(1)` extra space.
+
+## Find the Index of the First Occurrence in a String
+
+The [Find the Index of the First Occurrence solution](find_index_of_first_occurrence.py) uses the KMP algorithm to find the first position of `needle` inside `haystack`.
+
+### Program
+
+```python
+class Solution(object):
+    def strStr(self, haystack, needle):
+        if not needle:
+            return 0
+
+        lps = [0] * len(needle)
+        length = 0
+        i = 1
+
+        while i < len(needle):
+            if needle[i] == needle[length]:
+                length += 1
+                lps[i] = length
+                i += 1
+            elif length:
+                length = lps[length - 1]
+            else:
+                i += 1
+
+        i = j = 0
+        while i < len(haystack):
+            if haystack[i] == needle[j]:
+                i += 1
+                j += 1
+                if j == len(needle):
+                    return i - j
+            elif j:
+                j = lps[j - 1]
+            else:
+                i += 1
+
+        return -1
+```
+
+### Example
+
+The program checks `("sadbutsad", "sad")`, `("leetcode", "leeto")`, `("hello", "")`, and `("aaaaa", "bba")`.
+
+Run it with:
+
+```bash
+python find_index_of_first_occurrence.py
+```
+
+Output:
+
+```text
+haystack: "sadbutsad", needle: "sad" -> 0
+haystack: "leetcode", needle: "leeto" -> -1
+haystack: "hello", needle: "" -> 0
+haystack: "aaaaa", needle: "bba" -> -1
+```
+
+### How It Works
+
+1. If `needle` is empty, return `0`.
+2. Build the longest prefix suffix (LPS) array for `needle`. `lps[i]` stores the length of the longest proper prefix of `needle[:i + 1]` that is also a suffix.
+3. Initialize `i` for `haystack` and `j` for `needle` to `0`.
+4. Compare characters in `haystack` and `needle`.
+5. If characters match, move both pointers forward.
+6. When `j` reaches the length of `needle`, a complete match was found. Return `i - j`, the match's starting index.
+7. If characters do not match and `j` is not `0`, move `j` backward using `lps[j - 1]` to skip characters already known to match.
+8. If `j` is `0`, move forward through `haystack`.
+9. If the loop finishes without a match, return `-1`.
+
+The LPS preprocessing uses `O(m)` time and the string search uses `O(n)` time, where `n` is the length of `haystack` and `m` is the length of `needle`. The algorithm uses `O(m)` extra space.
