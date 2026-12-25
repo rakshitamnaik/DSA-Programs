@@ -514,3 +514,57 @@ merged: [1, 1, 2, 3, 4, 4]
 8. Return `dummy.next`, which skips the dummy node and points to the merged list.
 
 The comparison loop visits each node once. The time complexity is `O(n + m)`, where `n` and `m` are the lengths of the two lists. The extra space complexity is `O(1)` because the existing nodes are reused.
+
+## Remove Element
+
+The [Remove Element solution](remove_element.py) removes every occurrence of a value from a list in-place.
+
+### Program
+
+```python
+class Solution:
+    def removeElement(self, nums, val):
+        k = 0
+
+        for x in nums:
+            if x != val:
+                nums[k] = x
+                k += 1
+
+        return k
+```
+
+### Example
+
+The program uses:
+
+```text
+nums = [3, 2, 2, 3], val = 3
+nums = [0, 1, 2, 2, 3, 0, 4, 2], val = 2
+```
+
+Run it with:
+
+```bash
+python remove_element.py
+```
+
+Output:
+
+```text
+nums: [2, 2], k = 2
+nums: [0, 1, 3, 0, 4], k = 5
+```
+
+The list is modified in-place. The returned value `k` is the number of elements that are not equal to `val`. The first `k` elements contain those remaining values.
+
+### How It Works
+
+1. Initialize `k` to `0`. It represents the next position in which to store a retained element.
+2. Loop through every element `x` in `nums`.
+3. If `x` is not equal to `val`, copy `x` into `nums[k]`.
+4. Increase `k` because one retained element was stored.
+5. If `x` is equal to `val`, skip it and continue to the next element.
+6. Return `k` after all elements have been checked.
+
+This is a two-pointer or in-place overwrite approach. It uses `O(n)` time, where `n` is the length of `nums`, and `O(1)` extra space.
